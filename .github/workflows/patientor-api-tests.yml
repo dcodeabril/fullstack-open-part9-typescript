@@ -1,0 +1,44 @@
+name: Patientor API Tests
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "patientor/backend/**"
+      - "patientor-api-tests/**"
+      - ".github/workflows/patientor-api-tests.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "patientor/backend/**"
+      - "patientor-api-tests/**"
+      - ".github/workflows/patientor-api-tests.yml"
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            patientor/backend/package-lock.json
+            patientor-api-tests/package-lock.json
+      - name: Install and run Patientor API tests
+        run: |
+          cd patientor/backend
+          npm ci
+          npm start > "$RUNNER_TEMP/patientor.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3001/api/ping >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          cd ../../patientor-api-tests
+          npm ci
+          npm test
