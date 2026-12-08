@@ -1,0 +1,31 @@
+{
+  "name": "healthapp",
+  "version": "1.0.0",
+  "description": "Full Stack Open Part 9 exercises; AI-assisted draft with disclosure",
+  "main": "bmiCalculator.ts",
+  "scripts": {
+    "tsc": "tsc --noEmit",
+    "start": "node index.ts",
+    "dev": "concurrently \"tsc --watch\" \"node --watch index.ts\"",
+    "calculateBmi": "npm run tsc && node bmiCalculator.ts",
+    "calculateExercises": "npm run tsc && node exerciseCalculator.ts",
+    "lint": "eslint ."
+  },
+  "keywords": [],
+  "author": "AI-assisted draft; human review pending",
+  "license": "UNLICENSED",
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
