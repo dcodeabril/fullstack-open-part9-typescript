@@ -10,11 +10,15 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "cors": "^2.8.5",
+    "express": "^5.3.0",
+    "uuid": "^13.0.0",
+    "zod": "^4.2.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.1.0",
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.4",
     "concurrently": "^10.1.0",
