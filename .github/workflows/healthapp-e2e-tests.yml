@@ -1,0 +1,36 @@
+name: Health app E2E Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            healthapp/package-lock.json
+            healthapp-tests/package-lock.json
+      - name: Install and run healthapp API tests
+        run: |
+          cd healthapp
+          npm ci
+          npm start > "$RUNNER_TEMP/healthapp.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          cd ../healthapp-tests
+          npm ci
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/hello >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          npm test
