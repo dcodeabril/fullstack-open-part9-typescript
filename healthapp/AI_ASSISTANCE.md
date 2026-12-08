@@ -2,4 +2,4 @@
 
 This healthapp folder contains code drafted and edited with AI assistance for Full Stack Open Part 9 exercises 1–6. Diego should review and understand each solution before relying on or submitting it.
 
-As of December 8, 2026, MOOC.fi shows exercise 1 (Body mass index) with 1/1 point. Exercises 2 and 3 are code drafts pending review and submission. A draft in this repository does not by itself mean that an exercise has been completed in MOOC.fi.
+As of December 8, 2026, MOOC.fi shows exercises 1 (Body mass index), 2 (Exercise calculator), and 3 (Command line) with 1/1 point each. Their code in this folder was drafted or edited with AI assistance. Diego should review and understand the solutions; course points do not imply that the code was independently authored.
