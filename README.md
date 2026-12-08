@@ -1,9 +1,11 @@
 # Full Stack Open TypeScript — Parte 9
 
-Repositorio de ejercicios basado en la plantilla oficial [fullstack-hy2020/fs-typescript](https://github.com/fullstack-hy2020/fs-typescript).
+Esta carpeta parte de la plantilla oficial [fullstack-hy2020/fs-typescript](https://github.com/fullstack-hy2020/fs-typescript).
 
-## Disclosure de asistencia
+## Estado del curso
 
-Los ejercicios 1–6 de `healthapp/` contienen código asistido por IA. Diego debe revisar y comprender el trabajo; el uso de IA está declarado en `healthapp/AI_ASSISTANCE.md`.
+- Capítulo 3: ejercicios 1–8 con 1/1 punto cada uno; capítulo bloqueado al completarse.
+- Capítulo 4: iniciado. El borrador del backend para el ejercicio 9 está en `patientor/backend/`.
+- Parte 9 todavía en curso; no se afirma que el curso completo esté terminado.
 
-El progreso oficial se consulta en MOOC.fi; la presencia de código en este repositorio por sí sola no equivale a puntos del curso.
+El código de los ejercicios 1–7 recibió asistencia de IA. Consulta `healthapp/AI_ASSISTANCE.md` y `patientor/backend/AI_ASSISTANCE.md`; Diego debe revisar y comprender el código antes de entregarlo.
