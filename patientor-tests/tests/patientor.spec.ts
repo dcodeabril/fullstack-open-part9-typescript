@@ -8,7 +8,7 @@ test("opens a patient and creates all three entry types", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Entries" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Add an entry" })).toBeVisible();
 
-  await page.getByLabel("Date").fill("2026-12-09");
+  await page.getByLabel("Date", { exact: true }).fill("2026-12-09");
   await page.getByLabel("Description").fill("E2E health check");
   await page.getByLabel("Specialist").fill("Dr Test");
   await page.getByRole("combobox", { name: "Health rating" }).click();
@@ -18,7 +18,7 @@ test("opens a patient and creates all three entry types", async ({ page }) => {
 
   await page.getByRole("combobox", { name: "Entry type" }).click();
   await page.getByRole("option", { name: "Occupational healthcare" }).click();
-  await page.getByLabel("Date").fill("2026-12-09");
+  await page.getByLabel("Date", { exact: true }).fill("2026-12-09");
   await page.getByLabel("Description").fill("E2E occupational visit");
   await page.getByLabel("Specialist").fill("Dr Test");
   await page.getByLabel("Employer").fill("Example employer");
@@ -29,7 +29,7 @@ test("opens a patient and creates all three entry types", async ({ page }) => {
 
   await page.getByRole("combobox", { name: "Entry type" }).click();
   await page.getByRole("option", { name: "Hospital" }).click();
-  await page.getByLabel("Date").fill("2026-12-09");
+  await page.getByLabel("Date", { exact: true }).fill("2026-12-09");
   await page.getByLabel("Description").fill("E2E hospital visit");
   await page.getByLabel("Specialist").fill("Dr Test");
   await page.getByLabel("Discharge date").fill("2026-12-10");
