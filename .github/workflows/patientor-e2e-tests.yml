@@ -1,0 +1,61 @@
+name: Patientor E2E Tests
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - "patientor/**"
+      - "patientor-tests/**"
+      - ".github/workflows/patientor-e2e-tests.yml"
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - "patientor/**"
+      - "patientor-tests/**"
+      - ".github/workflows/patientor-e2e-tests.yml"
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            patientor/backend/package-lock.json
+            patientor/frontend/package-lock.json
+      - name: Install backend dependencies
+        run: npm ci --prefix patientor/backend
+      - name: Install frontend dependencies
+        run: npm ci --prefix patientor/frontend
+      - name: Type-check and build Patientor
+        run: |
+          npm run tsc --prefix patientor/backend
+          npm run lint --prefix patientor/backend
+          npm run build --prefix patientor/frontend
+          npm run lint --prefix patientor/frontend
+      - name: Install browser test dependencies
+        working-directory: patientor-tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run Patientor E2E tests
+        run: |
+          set -e
+          (cd patientor/backend && npm start > "$RUNNER_TEMP/patientor-backend.log" 2>&1) &
+          backend_pid=$!
+          (cd patientor/frontend && npm run dev -- --host 0.0.0.0 --port 5173 > "$RUNNER_TEMP/patientor-frontend.log" 2>&1) &
+          frontend_pid=$!
+          trap 'kill "$backend_pid" "$frontend_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3001/api/ping >/dev/null && curl -fsS http://127.0.0.1:5173/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3001/api/ping >/dev/null
+          curl -fsS http://127.0.0.1:5173/ >/dev/null
+          cd patientor-tests
+          npm test
