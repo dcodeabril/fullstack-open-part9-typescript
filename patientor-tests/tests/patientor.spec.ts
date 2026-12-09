@@ -37,6 +37,6 @@ test("opens a patient and creates all three entry types", async ({ page }) => {
   await page.getByRole("button", { name: "Add entry" }).click();
   await expect(page.getByText("E2E hospital visit", { exact: true })).toBeVisible();
 
-  await expect(page.getByText("Example employer", { exact: true })).toBeVisible();
-  await expect(page.getByText("Ready for discharge", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Employer: Example employer/)).toBeVisible();
+  await expect(page.getByText(/Discharge criteria: Ready for discharge/)).toBeVisible();
 });
