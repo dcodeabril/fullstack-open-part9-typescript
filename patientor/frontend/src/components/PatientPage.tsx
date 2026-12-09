@@ -3,9 +3,13 @@ import { Alert, Divider, Paper, Stack, Typography } from "@mui/material";
 import { useParams } from "react-router-dom";
 
 import patientService from "../services/patients";
-import { Patient } from "../types";
+import { Diagnosis, Patient } from "../types";
 
-const PatientPage = () => {
+interface Props {
+  diagnoses: Diagnosis[];
+}
+
+const PatientPage = ({ diagnoses }: Props) => {
   const { id } = useParams<{ id: string }>();
   const [patient, setPatient] = useState<Patient | null>(null);
   const [error, setError] = useState<string>();
@@ -51,15 +55,28 @@ const PatientPage = () => {
       <Typography variant="h5" sx={{ mb: 1 }}>Entries</Typography>
       {patient.entries.length === 0 && <Typography>No entries yet.</Typography>}
       <Stack spacing={2}>
-        {patient.entries.map((entry) => (
-          <Paper key={entry.id} variant="outlined" sx={{ p: 2 }}>
-            <Typography variant="subtitle1">{entry.date}</Typography>
-            <Typography>{entry.description}</Typography>
-            <Typography variant="body2" color="text.secondary">
-              Diagnosis codes: {entry.diagnosisCodes?.join(", ") || "None"}
-            </Typography>
-          </Paper>
-        ))}
+        {patient.entries.map((entry) => {
+          const diagnosisTexts = entry.diagnosisCodes?.map((code) => {
+            const diagnosis = diagnoses.find((item) => item.code === code);
+            return `${code}: ${diagnosis?.name ?? "Unknown diagnosis"}`;
+          });
+
+          return (
+            <Paper key={entry.id} variant="outlined" sx={{ p: 2 }}>
+              <Typography variant="subtitle1">{entry.date}</Typography>
+              <Typography>{entry.description}</Typography>
+              {diagnosisTexts?.length ? (
+                <Typography variant="body2" color="text.secondary">
+                  Diagnoses: {diagnosisTexts.join("; ")}
+                </Typography>
+              ) : (
+                <Typography variant="body2" color="text.secondary">
+                  No diagnosis codes
+                </Typography>
+              )}
+            </Paper>
+          );
+        })}
       </Stack>
     </Paper>
   );
