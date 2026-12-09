@@ -52,6 +52,8 @@ export interface HospitalEntry extends BaseEntry {
 }
 
 export type Entry = HospitalEntry | OccupationalHealthcareEntry | HealthCheckEntry;
+export type UnionOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+export type NewEntry = UnionOmit<Entry, "id">;
 
 export interface Patient {
   id: string;
