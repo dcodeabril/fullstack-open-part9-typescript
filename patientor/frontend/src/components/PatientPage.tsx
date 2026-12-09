@@ -46,6 +46,21 @@ const PatientPage = () => {
         <Typography><strong>Gender:</strong> {patient.gender}</Typography>
         <Typography><strong>Occupation:</strong> {patient.occupation}</Typography>
       </Stack>
+
+      <Divider sx={{ my: 2 }} />
+      <Typography variant="h5" sx={{ mb: 1 }}>Entries</Typography>
+      {patient.entries.length === 0 && <Typography>No entries yet.</Typography>}
+      <Stack spacing={2}>
+        {patient.entries.map((entry) => (
+          <Paper key={entry.id} variant="outlined" sx={{ p: 2 }}>
+            <Typography variant="subtitle1">{entry.date}</Typography>
+            <Typography>{entry.description}</Typography>
+            <Typography variant="body2" color="text.secondary">
+              Diagnosis codes: {entry.diagnosisCodes?.join(", ") || "None"}
+            </Typography>
+          </Paper>
+        ))}
+      </Stack>
     </Paper>
   );
 };
