@@ -36,7 +36,7 @@ export interface HealthCheckEntry extends BaseEntry {
 
 export interface OccupationalHealthcareEntry extends BaseEntry {
   type: "OccupationalHealthcare";
-  employerName?: string;
+  employerName: string;
   sickLeave?: {
     startDate: string;
     endDate: string;
